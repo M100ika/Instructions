@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMT Sterilab — Виварий · 1 этаж — ETS</title>
+    <link rel="icon" type="image/png" href="../../Media/hat_6003101.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --accent: #c9a227;
+            --text: #2d3748;
+            --muted: #718096;
+            --bg: #fafaf9;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --danger: #c53030;
+            --warning: #d69e2e;
+        }
+
+        body {
+            font-family: 'PT Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .font-narrow {
+            font-family: 'PT Sans Narrow', sans-serif;
+        }
+
+        .document {
+            background: var(--card);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, var(--danger) 0%, #9b2c2c 100%);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .header-stripe {
+            background: linear-gradient(90deg, var(--primary) 0%, #2c5282 50%, var(--primary) 100%);
+            height: 4px;
+        }
+
+        .accent-stripe {
+            background: var(--accent);
+            height: 2px;
+        }
+
+        .danger-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border-left: 4px solid var(--danger);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #feebc8 100%);
+            border-left: 4px solid var(--warning);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%);
+            border-left: 4px solid var(--primary);
+        }
+
+        @media print {
+            body { background: white; }
+            .document { box-shadow: none; }
+            .lang-switcher { display: none; }
+            #ack-form-section { display: none; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in, .slide-up {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .logo-main {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .logo-jubilee {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        /* Language switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            padding: 4px 12px;
+            font-size: 12px;
+            font-family: 'PT Sans Narrow', sans-serif;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.15s;
+            letter-spacing: 0.05em;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Form */
+        .form-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 9px 13px;
+            font-family: 'PT Sans', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+        }
+
+        .form-submit {
+            background: var(--primary);
+            color: white;
+            font-family: 'PT Sans Narrow', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            padding: 11px 28px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .form-submit:disabled {
+            background: var(--muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .form-submit:not(:disabled):hover {
+            background: #2c5282;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.3);
+        }
+
+        .status-box {
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .status-sending {
+            background: #ebf8ff;
+            border: 1px solid #bee3f8;
+            color: #2b6cb0;
+        }
+
+        .status-success {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            color: #276749;
+        }
+
+        .status-error {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: var(--danger);
+        }
+
+        .equipment-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .equipment-option input {
+            margin-top: 2px;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: var(--primary);
+        }
+    
+        @media (max-width: 640px) { .px-10 { padding-left: 1.25rem; padding-right: 1.25rem; } h1 { overflow-wrap: anywhere; } }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div id="document" class="document max-w-4xl mx-auto rounded-lg overflow-hidden">
+
+        <!-- Header -->
+        <div class="header-stripe"></div>
+        <div class="accent-stripe"></div>
+
+        <div class="px-10 py-8 border-b border-[var(--border)]">
+
+            <!-- Language switcher -->
+            <div class="flex justify-end mb-3">
+                <div class="lang-switcher" role="group">
+                    <button class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">РУС</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">ENG</button>
+                    <button class="lang-btn" data-lang="kk" onclick="setLanguage('kk')">ҚАЗ</button>
+                </div>
+            </div>
+
+            <!-- Logos -->
+            <div class="logo-container mb-6">
+                <img src="../../Media/ETS_LOGO.png"
+                     alt="Логотип Инженерно-технической службы"
+                     class="logo-main">
+                <img src="../../Media/LOGO_NU.png"
+                     alt="Назарбаев Университет"
+                     class="logo-jubilee">
+            </div>
+
+            <div class="text-center mb-4">
+                <div class="text-xs text-[var(--muted)] uppercase tracking-wider mb-2" data-i18n="deptLabel">Инженерно-техническая служба</div>
+                <div class="font-narrow text-2xl font-bold text-[var(--primary)] leading-tight" data-i18n="universityName">НАЗАРБАЕВ УНИВЕРСИТЕТ</div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <div class="inline-block px-4 py-1 bg-[var(--danger)] text-white text-xs uppercase tracking-widest rounded mb-4" data-i18n="safetyBadge">Инструкция по технике безопасности</div>
+                <h1 class="font-narrow text-3xl md:text-4xl font-bold text-[var(--primary)] leading-tight" data-i18n="mainTitle">БЕЗОПАСНАЯ РАБОТА: BMT Sterilab</h1>
+                <h2 class="font-narrow text-xl md:text-2xl text-[var(--muted)] mt-2" data-i18n="mainSubtitle">Виварий · 1 этаж</h2>
+                <p class="text-sm text-[var(--muted)] mt-3 max-w-xl mx-auto" data-i18n="introText">Общий инструктаж по безопасной работе. Перед первым использованием требуется обучение на установленном аппарате и индивидуальный допуск ETS. Заполнение формы само по себе не даёт разрешения на работу.</p>
+            </div>
+
+            <div class="flex justify-between mt-8 text-sm text-[var(--muted)]">
+                <div>
+                    <span data-i18n="docNumberLabel">Номер документа:</span>
+                    <span class="font-bold text-[var(--text)]"> ИТ-ОТ-009</span>
+                </div>
+                <div>
+                    <span data-i18n="docDateLabel">Дата редакции:</span>
+                    <span class="font-bold text-[var(--text)]" id="current-date">03.12.2026</span>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center text-sm text-[var(--muted)]" data-i18n-html="contactLine">Вопросы по оборудованию и допуску: <a href="mailto:engineeringdesk@nu.edu.kz" class="font-bold text-[var(--primary)]">engineeringdesk@nu.edu.kz</a></div>
+            <div class="mt-2 text-center text-sm text-[var(--muted)]" data-i18n-html="manualLine">Точную модель, разрешённые загрузки, программы и параметры уточните по руководству установленного аппарата и утверждённой процедуре вивария. Если эти сведения недоступны — не начинайте цикл, обратитесь в ETS.</div>
+        </div>
+
+        <nav class="px-10 pt-5 no-print"><a class="text-sm font-bold text-[var(--primary)]" href="../Instruktazh_main/index.html" data-i18n="backLabel">Все инструкции</a></nav>
+        <!-- Content -->
+<div class="px-10 py-8 space-y-8">
+<section><div class="flex items-start gap-4"><div class="section-number">1</div><div class="flex-1 min-w-0"><h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase mb-3" data-i18n="s1Title">Назначение и границы инструкции</h3><div class="space-y-3"><p class="text-sm leading-relaxed" data-i18n="s1p1">BMT Sterilab — паровой стерилизатор в виварии на 1 этаже. Обрабатывать можно только материалы, совместимые с паром и разрешённые для установленного аппарата и выбранной программы.</p>
+<p class="text-sm leading-relaxed" data-i18n="s1p2">Эта инструкция не задаёт температуру, давление, время выдержки, объём загрузки или порядок нажатия кнопок. Их определяют руководство конкретного аппарата и утверждённая процедура. Не переносите настройки с Systec или другого стерилизатора.</p></div></div></div></section>
+<section><div class="flex items-start gap-4"><div class="section-number">2</div><div class="flex-1 min-w-0"><h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase mb-3" data-i18n="s2Title">Основные опасности и защита</h3><div class="space-y-3"><p class="text-sm leading-relaxed" data-i18n="s2p1">Горячий пар, камера, лотки и жидкости могут вызвать ожоги; открывание камеры под давлением опасно. Не обходите блокировки и не открывайте дверь силой.</p>
+<p class="text-sm leading-relaxed" data-i18n="s2p2">Используйте закрытую обувь, защитную одежду, защиту глаз и термостойкие перчатки при работе с горячей загрузкой. Соблюдайте требования биобезопасности вивария.</p>
+<p class="text-sm leading-relaxed" data-i18n="s2p3">Не загружайте герметично закрытые сосуды, легковоспламеняющиеся, взрывоопасные, летучие, коррозионные или радиоактивные материалы. Не стерилизуйте несовместимые с паром изделия.</p></div></div></div></section>
+<section><div class="flex items-start gap-4"><div class="section-number">3</div><div class="flex-1 min-w-0"><h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase mb-3" data-i18n="s3Title">Подготовка аппарата и загрузки</h3><div class="space-y-3"><p class="text-sm leading-relaxed" data-i18n="s3p1">Проверьте отсутствие предупреждений и видимых повреждений, чистоту камеры, уплотнения и штатных лотков. Состояние воды и коммуникаций проверяйте только в пределах действий оператора, указанных в руководстве.</p>
+<p class="text-sm leading-relaxed" data-i18n="s3p2">Уточните назначение аппарата: чистые материалы и биологически опасные отходы не должны обрабатываться вперемешку. Отходы допускаются только при явно утверждённом назначении аппарата и процедуре обеззараживания.</p>
+<p class="text-sm leading-relaxed" data-i18n="s3p3">Размещайте загрузку в штатных лотках или корзинах, устойчиво, с зазорами для пара. Не перегружайте камеру, не перекрывайте слив и датчики. Используйте совместимую упаковку и предусмотренные процедурой индикаторы.</p>
+<p class="text-sm leading-relaxed" data-i18n="s3p4">Жидкости допускаются только при наличии разрешённой программы для жидкостей и соответствующей процедуры. Используйте подходящую тару и установленный предел наполнения; не закрывайте её герметично. Датчик температуры размещайте только по руководству.</p></div></div></div></section>
+<section><div class="flex items-start gap-4"><div class="section-number">4</div><div class="flex-1 min-w-0"><h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase mb-3" data-i18n="s4Title">Выбор программы и контроль цикла</h3><div class="space-y-3"><p class="text-sm leading-relaxed" data-i18n="s4p1">Выберите утверждённую программу для конкретной загрузки. Проверьте соответствие материалов, упаковки и программы; при сомнении не запускайте аппарат и обратитесь в ETS.</p>
+<p class="text-sm leading-relaxed" data-i18n="s4p2">Закройте дверь штатным способом и запустите цикл по руководству. Не изменяйте сервисные настройки и не вмешивайтесь в работу защит.</p>
+<p class="text-sm leading-relaxed" data-i18n="s4p3">Контролируйте сообщения аппарата. При ошибке или прерывании не считайте загрузку стерильной и не запускайте цикл повторно без выяснения причины.</p></div></div></div></section>
+<section><div class="flex items-start gap-4"><div class="section-number">5</div><div class="flex-1 min-w-0"><h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase mb-3" data-i18n="s5Title">Завершение, выгрузка и учёт</h3><div class="space-y-3"><p class="text-sm leading-relaxed" data-i18n="s5p1">Дождитесь полного завершения программы, безопасного давления и температуры по руководству, а также штатного разрешения на открывание. Не ускоряйте сброс давления и охлаждение.</p>
+<p class="text-sm leading-relaxed" data-i18n="s5p2">Открывайте дверь по руководству, держась вне потока пара. Извлекайте лотки с защитой от ожогов. Горячие жидкости не встряхивайте; выдержите предусмотренное процедурой охлаждение.</p>
+<p class="text-sm leading-relaxed" data-i18n="s5p3">Проверьте результат цикла, запись параметров, индикаторы и состояние упаковки по утверждённой процедуре. При неудовлетворительном результате изолируйте загрузку и сообщите ответственному сотруднику; не выдавайте её как стерильную.</p>
+<p class="text-sm leading-relaxed" data-i18n="s5p4">Запишите дату, оператора, аппарат, программу, состав загрузки, результат цикла и контроля в журнал. Очистку и завершение работы выполняйте по руководству после безопасного охлаждения.</p></div></div></div></section>
+<section><div class="flex items-start gap-4"><div class="section-number">6</div><div class="flex-1 min-w-0"><h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase mb-3" data-i18n="s6Title">Неисправности и допуск</h3><div class="space-y-3"><p class="text-sm leading-relaxed" data-i18n="s6p1">При утечке пара или воды, необычном шуме, запахе гари либо отказе блокировки прекратите использование. Не открывайте камеру и не снимайте панели; предупредите окружающих и сообщите ETS. Аварийную остановку применяйте только по изученной процедуре аппарата.</p>
+<p class="text-sm leading-relaxed" data-i18n="s6p2">При травме или непосредственной опасности действуйте по аварийному плану вивария и вызовите помощь. Электронная почта предназначена для обычных заявок, а не экстренного вызова.</p>
+<p class="text-sm leading-relaxed" data-i18n="s6p3">Возобновление работы — после разрешения ответственного специалиста. Для допуска пройдите практический инструктаж на этом аппарате и заполните форму ниже. ETS проверяет ознакомление и отдельно подтверждает допуск.</p></div></div></div></section><div class="info-box p-4 rounded-r-lg text-sm"><span data-i18n="sourcesLabel">Справочные материалы</span>: <a href="https://www.analiticlaboratory.ro/wp-content/uploads/2013/04/Sterilab.pdf" target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--primary)]">BMT — STERILAB (брошюра / brochure)</a></div>
+</div>
+<!-- Digital Acknowledgement Form -->
+        <div id="ack-form-section" class="px-10 py-8 border-t border-[var(--border)] bg-[var(--bg)]">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 rounded-full bg-[var(--primary)] text-white flex items-center justify-center flex-shrink-0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                </div>
+                <h3 class="font-narrow text-lg font-bold text-[var(--primary)] uppercase" data-i18n="formTitle">Цифровое подтверждение ознакомления и запрос допуска</h3>
+            </div>
+
+            <form id="ack-form" class="space-y-5 max-w-2xl" onsubmit="return false;">
+
+                <!-- Full Name -->
+                <div>
+                    <label for="form-fullname" class="block text-sm font-bold text-[var(--text)] mb-1" data-i18n="formNameLabel">ФИО</label>
+                    <input type="text" id="form-fullname" class="form-input" required
+                           data-i18n-placeholder="formNamePlaceholder"
+                           placeholder="Фамилия Имя Отчество"
+                           oninput="checkFormValidity()">
+                </div>
+
+                <!-- ID Card Number -->
+                <div>
+                    <label for="form-card-id" class="block text-sm font-bold text-[var(--text)] mb-1" data-i18n="formCardIdLabel">Номер ID-карты</label>
+                    <input type="text" id="form-card-id" name="cardId" class="form-input" required
+                           autocomplete="off" spellcheck="false"
+                           data-i18n-placeholder="formCardIdPlaceholder"
+                           placeholder="Введите номер с ID-карты"
+                           oninput="checkFormValidity()">
+                </div>
+
+                <!-- Position / Department -->
+                <div>
+                    <label for="form-position" class="block text-sm font-bold text-[var(--text)] mb-1" data-i18n="formPositionLabel">Должность / отдел</label>
+                    <input type="text" id="form-position" class="form-input" required
+                           data-i18n-placeholder="formPositionPlaceholder"
+                           placeholder="Напр.: Научный сотрудник, Лаборатория биологии"
+                           oninput="checkFormValidity()">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="form-email" class="block text-sm font-bold text-[var(--text)] mb-1" data-i18n="formEmailLabel">Электронная почта</label>
+                    <input type="email" id="form-email" class="form-input" required
+                           data-i18n-placeholder="formEmailPlaceholder"
+                           placeholder="email@nu.edu.kz"
+                           oninput="checkFormValidity()">
+                </div>
+
+                <!-- Equipment checkboxes -->
+                <fieldset><legend class="block text-sm font-bold text-[var(--text)] mb-2" data-i18n="formEquipmentLabel">Оборудование, к которому запрашивается допуск</legend>
+                <label class="equipment-option"><input type="checkbox" class="form-equipment" value="BMT Sterilab (Виварий, 1 этаж)" onchange="checkFormValidity()"><span class="text-sm" data-i18n="eq1Label">BMT Sterilab · Виварий · 1 этаж</span></label></fieldset>
+                <!-- Consent checkbox -->
+                <div class="flex items-start gap-3 p-4 bg-white rounded-lg border border-[var(--border)]">
+                    <input type="checkbox" id="form-consent"
+                           style="margin-top:2px; width:16px; height:16px; flex-shrink:0; accent-color: var(--primary);"
+                           onchange="checkFormValidity()">
+                    <label for="form-consent" class="text-sm text-[var(--text)] cursor-pointer" data-i18n="formConsentLabel">Я ознакомился(лась) с этой инструкцией и обязуюсь соблюдать правила безопасности. Понимаю, что для самостоятельной работы требуется отдельный допуск ETS.</label>
+                </div>
+
+                <!-- Submit button -->
+                <button type="button" id="form-submit" class="form-submit" disabled onclick="submitForm()">
+                    <span data-i18n="formSubmitBtn">ОТПРАВИТЬ ПОДТВЕРЖДЕНИЕ</span>
+                </button>
+            </form>
+
+            <!-- Status messages -->
+            <div role="status" aria-live="polite" id="status-sending" class="status-box status-sending" style="display:none;" data-i18n="formSending">Отправка…</div>
+            <div role="status" aria-live="polite" id="status-success" class="status-box status-success" style="display:none;" data-i18n="formSuccess">Запрос отправлен. Получение записи и допуск подтверждает ETS; эта страница не проверяет сохранение в таблице.</div>
+            <div role="status" aria-live="polite" id="status-error"   class="status-box status-error"   style="display:none;" data-i18n="formError">Ошибка отправки — попробуйте ещё раз</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="accent-stripe"></div>
+        <div class="header-stripe"></div>
+    </div>
+
+    <script>
+        // ─── CONFIG ──────────────────────────────────────────────────────────────
+        // Shared acknowledgement log with the Systec briefing; equipment includes location.
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxpouLc1o27tL4bVisDCESlZ8BAWisgjZVU6uDmn9DT3hRqITU91sv_-ElFWaoljcWx/exec";
+
+        // ─── TRANSLATIONS ────────────────────────────────────────────────────────
+        const translations = {
+    "ru": {
+        "pageTitle": "BMT Sterilab — Виварий · 1 этаж — ETS",
+        "deptLabel": "Инженерно-техническая служба",
+        "universityName": "НАЗАРБАЕВ УНИВЕРСИТЕТ",
+        "safetyBadge": "Инструкция по технике безопасности",
+        "mainTitle": "БЕЗОПАСНАЯ РАБОТА: BMT Sterilab",
+        "mainSubtitle": "Виварий · 1 этаж",
+        "introText": "Общий инструктаж по безопасной работе. Перед первым использованием требуется обучение на установленном аппарате и индивидуальный допуск ETS. Заполнение формы само по себе не даёт разрешения на работу.",
+        "docNumberLabel": "Номер документа:",
+        "docDateLabel": "Дата редакции:",
+        "contactLine": "Вопросы по оборудованию и допуску: <a href=\"mailto:engineeringdesk@nu.edu.kz\" class=\"font-bold text-[var(--primary)]\">engineeringdesk@nu.edu.kz</a>",
+        "manualLine": "Точную модель, разрешённые загрузки, программы и параметры уточните по руководству установленного аппарата и утверждённой процедуре вивария. Если эти сведения недоступны — не начинайте цикл, обратитесь в ETS.",
+        "formTitle": "Цифровое подтверждение ознакомления и запрос допуска",
+        "formNameLabel": "ФИО",
+        "formNamePlaceholder": "Фамилия Имя Отчество",
+        "formCardIdLabel": "Номер ID-карты",
+        "formCardIdPlaceholder": "Введите номер с ID-карты",
+        "formPositionLabel": "Должность / отдел",
+        "formPositionPlaceholder": "Напр.: Научный сотрудник, Лаборатория биологии",
+        "formEmailLabel": "Электронная почта",
+        "formEmailPlaceholder": "email@nu.edu.kz",
+        "formEquipmentLabel": "Оборудование, к которому запрашивается допуск",
+        "formConsentLabel": "Я ознакомился(лась) с этой инструкцией и обязуюсь соблюдать правила безопасности. Понимаю, что для самостоятельной работы требуется отдельный допуск ETS.",
+        "formSubmitBtn": "ОТПРАВИТЬ ПОДТВЕРЖДЕНИЕ",
+        "formSending": "Отправка…",
+        "formSuccess": "Запрос отправлен. Получение записи и допуск подтверждает ETS; эта страница не проверяет сохранение в таблице.",
+        "formError": "Ошибка отправки — попробуйте ещё раз",
+        "backLabel": "Все инструкции",
+        "sourcesLabel": "Справочные материалы",
+        "eq1Label": "BMT Sterilab · Виварий · 1 этаж",
+        "s1Title": "Назначение и границы инструкции",
+        "s1p1": "BMT Sterilab — паровой стерилизатор в виварии на 1 этаже. Обрабатывать можно только материалы, совместимые с паром и разрешённые для установленного аппарата и выбранной программы.",
+        "s1p2": "Эта инструкция не задаёт температуру, давление, время выдержки, объём загрузки или порядок нажатия кнопок. Их определяют руководство конкретного аппарата и утверждённая процедура. Не переносите настройки с Systec или другого стерилизатора.",
+        "s2Title": "Основные опасности и защита",
+        "s2p1": "Горячий пар, камера, лотки и жидкости могут вызвать ожоги; открывание камеры под давлением опасно. Не обходите блокировки и не открывайте дверь силой.",
+        "s2p2": "Используйте закрытую обувь, защитную одежду, защиту глаз и термостойкие перчатки при работе с горячей загрузкой. Соблюдайте требования биобезопасности вивария.",
+        "s2p3": "Не загружайте герметично закрытые сосуды, легковоспламеняющиеся, взрывоопасные, летучие, коррозионные или радиоактивные материалы. Не стерилизуйте несовместимые с паром изделия.",
+        "s3Title": "Подготовка аппарата и загрузки",
+        "s3p1": "Проверьте отсутствие предупреждений и видимых повреждений, чистоту камеры, уплотнения и штатных лотков. Состояние воды и коммуникаций проверяйте только в пределах действий оператора, указанных в руководстве.",
+        "s3p2": "Уточните назначение аппарата: чистые материалы и биологически опасные отходы не должны обрабатываться вперемешку. Отходы допускаются только при явно утверждённом назначении аппарата и процедуре обеззараживания.",
+        "s3p3": "Размещайте загрузку в штатных лотках или корзинах, устойчиво, с зазорами для пара. Не перегружайте камеру, не перекрывайте слив и датчики. Используйте совместимую упаковку и предусмотренные процедурой индикаторы.",
+        "s3p4": "Жидкости допускаются только при наличии разрешённой программы для жидкостей и соответствующей процедуры. Используйте подходящую тару и установленный предел наполнения; не закрывайте её герметично. Датчик температуры размещайте только по руководству.",
+        "s4Title": "Выбор программы и контроль цикла",
+        "s4p1": "Выберите утверждённую программу для конкретной загрузки. Проверьте соответствие материалов, упаковки и программы; при сомнении не запускайте аппарат и обратитесь в ETS.",
+        "s4p2": "Закройте дверь штатным способом и запустите цикл по руководству. Не изменяйте сервисные настройки и не вмешивайтесь в работу защит.",
+        "s4p3": "Контролируйте сообщения аппарата. При ошибке или прерывании не считайте загрузку стерильной и не запускайте цикл повторно без выяснения причины.",
+        "s5Title": "Завершение, выгрузка и учёт",
+        "s5p1": "Дождитесь полного завершения программы, безопасного давления и температуры по руководству, а также штатного разрешения на открывание. Не ускоряйте сброс давления и охлаждение.",
+        "s5p2": "Открывайте дверь по руководству, держась вне потока пара. Извлекайте лотки с защитой от ожогов. Горячие жидкости не встряхивайте; выдержите предусмотренное процедурой охлаждение.",
+        "s5p3": "Проверьте результат цикла, запись параметров, индикаторы и состояние упаковки по утверждённой процедуре. При неудовлетворительном результате изолируйте загрузку и сообщите ответственному сотруднику; не выдавайте её как стерильную.",
+        "s5p4": "Запишите дату, оператора, аппарат, программу, состав загрузки, результат цикла и контроля в журнал. Очистку и завершение работы выполняйте по руководству после безопасного охлаждения.",
+        "s6Title": "Неисправности и допуск",
+        "s6p1": "При утечке пара или воды, необычном шуме, запахе гари либо отказе блокировки прекратите использование. Не открывайте камеру и не снимайте панели; предупредите окружающих и сообщите ETS. Аварийную остановку применяйте только по изученной процедуре аппарата.",
+        "s6p2": "При травме или непосредственной опасности действуйте по аварийному плану вивария и вызовите помощь. Электронная почта предназначена для обычных заявок, а не экстренного вызова.",
+        "s6p3": "Возобновление работы — после разрешения ответственного специалиста. Для допуска пройдите практический инструктаж на этом аппарате и заполните форму ниже. ETS проверяет ознакомление и отдельно подтверждает допуск."
+    },
+    "en": {
+        "pageTitle": "BMT Sterilab — Vivarium · 1st floor — ETS",
+        "deptLabel": "Engineering and Technical Services",
+        "universityName": "NAZARBAYEV UNIVERSITY",
+        "safetyBadge": "Safety Instruction",
+        "mainTitle": "SAFE OPERATION: BMT Sterilab",
+        "mainSubtitle": "Vivarium · 1st floor",
+        "introText": "General safety briefing. Training on the installed unit and individual ETS authorization are required before first use. Submitting this form does not itself grant permission to operate the equipment.",
+        "docNumberLabel": "Document number:",
+        "docDateLabel": "Revision date:",
+        "contactLine": "Equipment and access enquiries: <a href=\"mailto:engineeringdesk@nu.edu.kz\" class=\"font-bold text-[var(--primary)]\">engineeringdesk@nu.edu.kz</a>",
+        "manualLine": "Check the installed unit’s manual and the approved vivarium procedure for the exact model, permitted loads, programs and parameters. If these are unavailable, do not start a cycle; contact ETS.",
+        "formTitle": "Digital Acknowledgement and Access Request",
+        "formNameLabel": "Full Name",
+        "formNamePlaceholder": "First name Last name",
+        "formCardIdLabel": "ID Card Number",
+        "formCardIdPlaceholder": "Enter the number on your ID card",
+        "formPositionLabel": "Position / Department",
+        "formPositionPlaceholder": "e.g., Researcher, Biology Lab",
+        "formEmailLabel": "Email",
+        "formEmailPlaceholder": "email@nu.edu.kz",
+        "formEquipmentLabel": "Equipment for which access is requested",
+        "formConsentLabel": "I have read this instruction and agree to follow its safety rules. I understand that independent operation requires separate ETS authorization.",
+        "formSubmitBtn": "SUBMIT ACKNOWLEDGEMENT",
+        "formSending": "Sending…",
+        "formSuccess": "Request sent. ETS confirms receipt and authorization; this page cannot verify that the spreadsheet saved the record.",
+        "formError": "Submission error — please try again",
+        "backLabel": "All instructions",
+        "sourcesLabel": "Reference materials",
+        "eq1Label": "BMT Sterilab · Vivarium · 1st floor",
+        "s1Title": "Purpose and scope",
+        "s1p1": "BMT Sterilab is a steam sterilizer in the vivarium on the 1st floor. Process only steam-compatible materials permitted for the installed unit and selected program.",
+        "s1p2": "This briefing does not specify temperature, pressure, exposure time, load capacity or button sequences. Use the unit’s manual and approved procedure. Do not transfer settings from Systec or another sterilizer.",
+        "s2Title": "Hazards and protection",
+        "s2p1": "Hot steam, the chamber, trays and liquids can cause burns; opening a pressurized chamber is dangerous. Never bypass interlocks or force the door.",
+        "s2p2": "Wear closed footwear, protective clothing and eye protection; use heat-resistant gloves for hot loads. Follow vivarium biosafety requirements.",
+        "s2p3": "Do not load sealed vessels, flammable, explosive, volatile, corrosive or radioactive materials, or items incompatible with steam.",
+        "s3Title": "Preparing the unit and load",
+        "s3p1": "Check for warnings and visible damage; inspect chamber, seal and approved trays for cleanliness. Check water and utility supplies only as instructed for operators in the manual.",
+        "s3p2": "Confirm the unit’s designated use. Do not mix clean-material processing with biohazardous-waste processing. Waste requires an explicitly approved unit designation and decontamination procedure.",
+        "s3p3": "Arrange loads securely on approved trays or in baskets with space for steam circulation. Do not overload or obstruct drains and sensors. Use compatible packaging and the indicators required by the procedure.",
+        "s3p4": "Process liquids only with an authorized liquid program and procedure. Use suitable containers and the specified filling limit; do not seal them tightly. Position any temperature probe only as instructed in the manual.",
+        "s4Title": "Program selection and monitoring",
+        "s4p1": "Choose the approved program for the load. Check material and packaging compatibility; if unsure, do not start and contact ETS.",
+        "s4p2": "Close the door and start the cycle as instructed. Do not alter service settings or interfere with safety devices.",
+        "s4p3": "Monitor unit messages. A failed or interrupted cycle does not produce a sterile load. Do not restart until the cause has been assessed.",
+        "s5Title": "Completion, unloading and records",
+        "s5p1": "Wait for the full program to finish, safe pressure and temperature as specified in the manual, and the normal door-release indication. Do not accelerate depressurization or cooling.",
+        "s5p2": "Open as instructed, keeping clear of escaping steam. Handle trays with burn protection. Do not shake hot liquids; allow the cooling period required by the procedure.",
+        "s5p3": "Check cycle results, recorded parameters, indicators and package condition under the approved procedure. Quarantine an unsatisfactory load and inform the responsible person; do not release it as sterile.",
+        "s5p4": "Record date, operator, unit, program, load contents, cycle and monitoring results. Clean and shut down according to the manual after safe cooling.",
+        "s6Title": "Faults and authorization",
+        "s6p1": "If steam or water leaks, unusual noise, a burning smell or an interlock fault occurs, stop using the unit. Do not open the chamber or remove panels; warn others and contact ETS. Use emergency stop only under the unit’s taught procedure.",
+        "s6p2": "For injury or immediate danger, follow the vivarium emergency plan and call for help. Email is for routine requests, not emergency response.",
+        "s6p3": "Resume only after authorization from the responsible specialist. Complete practical training on this unit and submit the form below. ETS checks acknowledgement and grants access separately."
+    },
+    "kk": {
+        "pageTitle": "BMT Sterilab — Виварий · 1-қабат — ETS",
+        "deptLabel": "Инженерлік-техникалық қызмет",
+        "universityName": "НАЗАРБАЕВ УНИВЕРСИТЕТІ",
+        "safetyBadge": "Қауіпсіздік техникасы нұсқаулығы",
+        "mainTitle": "ҚАУІПСІЗ ЖҰМЫС: BMT Sterilab",
+        "mainSubtitle": "Виварий · 1-қабат",
+        "introText": "Қауіпсіз жұмыс бойынша жалпы нұсқаулық. Алғаш қолданар алдында орнатылған аппаратта оқудан өтіп, ETS-тен жеке рұқсат алу қажет. Нысанды толтыру өздігінен жұмыс істеуге рұқсат бермейді.",
+        "docNumberLabel": "Құжат нөмірі:",
+        "docDateLabel": "Редакция күні:",
+        "contactLine": "Жабдық пен рұқсат туралы сұрақтар: <a href=\"mailto:engineeringdesk@nu.edu.kz\" class=\"font-bold text-[var(--primary)]\">engineeringdesk@nu.edu.kz</a>",
+        "manualLine": "Нақты модельді, рұқсат етілген жүктемелерді, бағдарламалар мен параметрлерді орнатылған аппараттың нұсқаулығынан және виварийдің бекітілген рәсімінен тексеріңіз. Бұл ақпарат болмаса, циклді бастамаңыз, ETS-ке хабарласыңыз.",
+        "formTitle": "Танысуды электрондық растау және рұқсатқа өтінім",
+        "formNameLabel": "Тегі, аты, әкесінің аты",
+        "formNamePlaceholder": "Тегіңіз Атыңыз",
+        "formCardIdLabel": "ID-карта нөмірі",
+        "formCardIdPlaceholder": "ID-картадағы нөмірді енгізіңіз",
+        "formPositionLabel": "Лауазымы / бөлімше",
+        "formPositionPlaceholder": "Мысалы: Зерттеуші, Биология зертханасы",
+        "formEmailLabel": "Электрондық пошта",
+        "formEmailPlaceholder": "email@nu.edu.kz",
+        "formEquipmentLabel": "Рұқсат сұралатын жабдық",
+        "formConsentLabel": "Осы нұсқаулықпен таныстым және қауіпсіздік ережелерін сақтауға міндеттенемін. Өз бетімше жұмыс істеу үшін ETS-тің бөлек рұқсаты қажет екенін түсінемін.",
+        "formSubmitBtn": "РАСТАУДЫ ЖІБЕРУ",
+        "formSending": "Жіберілуде…",
+        "formSuccess": "Өтінім жіберілді. Жазбаның алынуын және рұқсатты ETS растайды; бұл бет кестеде сақталуын тексермейді.",
+        "formError": "Жіберу қатесі — қайталап көріңіз",
+        "backLabel": "Барлық нұсқаулықтар",
+        "sourcesLabel": "Анықтамалық материалдар",
+        "eq1Label": "BMT Sterilab · Виварий · 1-қабат",
+        "s1Title": "Мақсаты және нұсқаулықтың шегі",
+        "s1p1": "BMT Sterilab — виварийдің 1-қабатындағы бу стерилизаторы. Тек бумен үйлесімді және орнатылған аппарат пен таңдалған бағдарлама үшін рұқсат етілген материалдарды өңдеңіз.",
+        "s1p2": "Бұл нұсқаулық температураны, қысымды, ұстау уақытын, жүктеме көлемін немесе батырмаларды басу ретін белгілемейді. Нақты аппараттың нұсқаулығы мен бекітілген рәсімді қолданыңыз. Systec немесе басқа стерилизатордың баптауларын көшірмеңіз.",
+        "s2Title": "Қауіптер және қорғаныс",
+        "s2p1": "Ыстық бу, камера, науалар мен сұйықтықтар күйдіруі мүмкін; қысымдағы камераны ашу қауіпті. Бұғаттауларды айналып өтпеңіз және есікті күшпен ашпаңыз.",
+        "s2p2": "Жабық аяқ киім, қорғаныш киім және көзді қорғау құралдарын пайдаланыңыз; ыстық жүктемеге ыстыққа төзімді қолғап киіңіз. Виварийдің биоқауіпсіздік талаптарын сақтаңыз.",
+        "s2p3": "Герметикалық жабық ыдыстарды, жанғыш, жарылғыш, ұшпа, коррозиялық, радиоактивті материалдарды және бумен үйлеспейтін бұйымдарды салмаңыз.",
+        "s3Title": "Аппарат пен жүктемені дайындау",
+        "s3p1": "Ескертулер мен көрінетін зақымдардың жоқтығын, камераның, тығыздағыштың және штаттық науалардың тазалығын тексеріңіз. Су мен коммуникацияларды тек нұсқаулықтағы операторға рұқсат етілген әрекеттер аясында тексеріңіз.",
+        "s3p2": "Аппараттың мақсатын нақтылаңыз. Таза материалдар мен биологиялық қауіпті қалдықтарды өңдеуді араластырмаңыз. Қалдықтарды өңдеу үшін аппараттың тиісті мақсаты және зарарсыздандыру рәсімі нақты бекітілуі керек.",
+        "s3p3": "Жүктемені штаттық науаларға немесе себеттерге тұрақты орналастырып, бу айналымына саңылаулар қалдырыңыз. Камераны артық толтырмаңыз, ағызу тесігін және датчиктерді жаппаңыз. Үйлесімді қаптама мен рәсімде көзделген индикаторларды қолданыңыз.",
+        "s3p4": "Сұйықтықтарды тек рұқсат етілген бағдарлама мен рәсім болғанда өңдеңіз. Сәйкес ыдысты және белгіленген толтыру шегін қолданыңыз; герметикалық жаппаңыз. Температура датчигін тек нұсқаулық бойынша орналастырыңыз.",
+        "s4Title": "Бағдарламаны таңдау және циклді бақылау",
+        "s4p1": "Жүктемеге арналған бекітілген бағдарламаны таңдаңыз. Материал мен қаптаманың сәйкестігін тексеріңіз; күмән болса, іске қоспай, ETS-ке хабарласыңыз.",
+        "s4p2": "Есікті жауып, циклді нұсқаулық бойынша бастаңыз. Сервистік баптауларды өзгертпеңіз және қорғаныс құрылғыларына араласпаңыз.",
+        "s4p3": "Аппараттың хабарларын бақылаңыз. Қате немесе үзілу болғанда жүктемені стерильді деп есептемеңіз. Себебі анықталғанша циклді қайта бастамаңыз.",
+        "s5Title": "Аяқтау, түсіру және есепке алу",
+        "s5p1": "Бағдарламаның толық аяқталуын, нұсқаулықтағы қауіпсіз қысым мен температураны және есікті ашуға штаттық рұқсатты күтіңіз. Қысымды түсіруді немесе салқындатуды жеделдетпеңіз.",
+        "s5p2": "Бу ағынынан шет тұрып, есікті нұсқаулық бойынша ашыңыз. Науаларды күйіктен қорғанып алыңыз. Ыстық сұйықтықтарды шайқамаңыз; рәсімдегі салқындату уақытын сақтаңыз.",
+        "s5p3": "Бекітілген рәсім бойынша цикл нәтижесін, параметрлер жазбасын, индикаторлар мен қаптаманы тексеріңіз. Нәтиже қанағаттанарлықсыз болса, жүктемені оқшаулап, жауапты қызметкерге хабарлаңыз; стерильді ретінде бермеңіз.",
+        "s5p4": "Күнін, операторды, аппаратты, бағдарламаны, жүктеме құрамын, цикл және бақылау нәтижелерін журналға жазыңыз. Қауіпсіз салқындағаннан кейін тазалау мен жұмысты аяқтауды нұсқаулық бойынша орындаңыз.",
+        "s6Title": "Ақаулар және рұқсат",
+        "s6p1": "Бу немесе су ақса, әдеттен тыс шу, күйік иісі немесе бұғаттау ақауы болса, пайдалануды тоқтатыңыз. Камераны ашпаңыз, панельдерді шешпеңіз; басқаларды ескертіп, ETS-ке хабарлаңыз. Авариялық тоқтатуды тек оқытылған рәсім бойынша қолданыңыз.",
+        "s6p2": "Жарақат немесе тікелей қауіп кезінде виварийдің авариялық жоспарын орындап, көмек шақырыңыз. Электрондық пошта шұғыл көмекке емес, әдеттегі өтінімдерге арналған.",
+        "s6p3": "Жауапты маман рұқсат бергеннен кейін ғана жұмысты жалғастырыңыз. Осы аппаратта практикалық оқудан өтіп, төмендегі нысанды толтырыңыз. ETS танысуды тексеріп, жұмысқа рұқсатты бөлек растайды."
+    }
+};
+
+        let currentLang = 'ru';
+        try { currentLang = localStorage.getItem('lang') || 'ru'; } catch (_) {}
+        if (!translations[currentLang]) currentLang = 'ru';
+        let currentStatus = null; // 'sending' | 'success' | 'error' | null
+
+        // ─── LANGUAGE ────────────────────────────────────────────────────────────
+        function applyLanguage(lang) {
+            const t = translations[lang];
+
+            document.documentElement.lang = lang;
+            document.title = t.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.dataset.i18nHtml;
+                if (t[key] !== undefined) el.innerHTML = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                if (t[key] !== undefined) el.placeholder = t[key];
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            updateDate(lang);
+
+            // Re-apply current status text after language switch
+            if (currentStatus) showStatus(currentStatus);
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            try { localStorage.setItem('lang', lang); } catch (_) {}
+            applyLanguage(lang);
+        }
+
+        function updateDate(lang) {
+            const locales = { ru: 'ru-RU', en: 'en-GB', kk: 'kk-KZ' };
+            const el = document.getElementById('current-date');
+            if (!el) return;
+            try {
+                el.textContent = ' ' + new Date(2026, 11, 3).toLocaleDateString(locales[lang] || 'ru-RU', {
+                    day: '2-digit', month: 'long', year: 'numeric'
+                });
+            } catch (e) {
+                el.textContent = ' ' + new Date(2026, 11, 3).toLocaleDateString('ru-RU', {
+                    day: '2-digit', month: 'long', year: 'numeric'
+                });
+            }
+        }
+
+        // ─── FORM ────────────────────────────────────────────────────────────────
+        function checkFormValidity() {
+            const name      = document.getElementById('form-fullname').value.trim();
+            const cardId    = document.getElementById('form-card-id').value.trim();
+            const position  = document.getElementById('form-position').value.trim();
+            const email     = document.getElementById('form-email').value.trim();
+            const consent   = document.getElementById('form-consent').checked;
+            const emailOk   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const equipment = document.querySelectorAll('.form-equipment:checked').length > 0;
+
+            const btn = document.getElementById('form-submit');
+            const valid = Boolean(name && cardId && position && email && emailOk && equipment && consent);
+            btn.disabled = !valid || currentStatus === 'sending' || currentStatus === 'success';
+            return valid;
+        }
+
+        function showStatus(id) {
+            ['sending', 'success', 'error'].forEach(s => {
+                document.getElementById('status-' + s).style.display = (s === id) ? 'block' : 'none';
+            });
+            currentStatus = id;
+        }
+
+        function hideStatus() {
+            ['sending', 'success', 'error'].forEach(s => {
+                document.getElementById('status-' + s).style.display = 'none';
+            });
+            currentStatus = null;
+        }
+
+        async function submitForm() {
+            if (currentStatus === 'sending' || currentStatus === 'success' || !checkFormValidity()) return;
+            const fullName   = document.getElementById('form-fullname').value.trim();
+            const cardId     = document.getElementById('form-card-id').value.trim();
+            const position   = document.getElementById('form-position').value.trim();
+            const email      = document.getElementById('form-email').value.trim();
+            const equipment  = Array.from(document.querySelectorAll('.form-equipment:checked')).map(el => el.value).join(', ');
+            const lang       = currentLang;
+            const clientTime = new Date().toISOString();
+
+            const btn = document.getElementById('form-submit');
+            btn.disabled = true;
+            showStatus('sending');
+
+            const body = new URLSearchParams({ fullName, cardId, position, email, equipment, lang, clientTime });
+
+            try {
+                await fetch(WEB_APP_URL, {
+                    method:  'POST',
+                    mode:    'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body:    body.toString(),
+                });
+                showStatus('success');
+                // Lock form after success to prevent duplicates
+                document.getElementById('ack-form').querySelectorAll('input').forEach(el => el.disabled = true);
+            } catch (err) {
+                showStatus('error');
+                checkFormValidity();
+            }
+        }
+
+        // ─── INIT ────────────────────────────────────────────────────────────────
+        applyLanguage(currentLang);
+
+    </script>
+</body>
+</html>
