@@ -1,3 +1,4 @@
 api.ini
-*.md
 python_server/config.ini
+# Local planning notes (brainstorming specs, implementation plans) stay off the public repo.
+docs/superpowers/

@@ -1,0 +1,29 @@
+# Disposable recovery rehearsal. No published ports, worker or external network.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ets
+      POSTGRES_DB: ets
+      POSTGRES_PASSWORD: isolated_restore_only
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ets -d ets"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  verifier:
+    image: ${ETS_VERIFY_IMAGE:-ets-backend:local}
+    environment:
+      APP_ENV: test
+      DATABASE_URL: postgresql+psycopg://ets:isolated_restore_only@db:5432/ets
+      FILES_DIR: /data/files
+      ZNUNY_ENABLED: "false"
+      TELEGRAM_ENABLED: "false"
+    volumes: ["files:/data/files"]
+    command: ["python", "-m", "app.operations"]
+volumes:
+  files:
+networks:
+  default:
+    internal: true
