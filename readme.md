@@ -1,3 +1,7 @@
+Внутренний кабинет ИТС — в `python_server`; на сервере NU он работает вместе с главной и инструктажами.
+Контекст и порядок развёртывания для Claude Code: [CLAUDE.md](CLAUDE.md).
+Задание и состояние кабинета: [PROJECT_BRIEF.md](python_server/PROJECT_BRIEF.md).
+
 Сайт:
 1. Главная Страница: https://m100ika.github.io/Instructions/MainPage/Main/index.html
 2. Заявки — макет рабочего кабинета (ИТС): https://m100ika.github.io/Instructions/python_server/index.html
@@ -22,6 +26,9 @@
 6. ДОПУСК К РАБОТЕ НА ЛАЗЕРНОМ СТАНКЕ LPKF PROTOLASER U4 https://m100ika.github.io/Instructions/Instruktazh/LPKF/index.html
 7. ДОПУСК К РАБОТЕ НА УСТАНОВКЕ МЕТАЛЛИЗАЦИИ LPKF CONTAC S4 https://m100ika.github.io/Instructions/Instruktazh/LPKF/contac-s4.html
 8. ПРОВЕРКА БОКСОВ МИКРОБИОЛОГИЧЕСКОЙ БЕЗОПАСНОСТИ II КЛАССА https://m100ika.github.io/Instructions/Instruktazh/biosafety_cabinets/index.html
+9. Дезинфекция VHP https://m100ika.github.io/Instructions/Instruktazh/decontamination/index.html
+10. BMT Sterilab и Sterivap HP IL — виварий https://m100ika.github.io/Instructions/Instruktazh/bmt_sterilab/index.html
+11. LowTem — виварий https://m100ika.github.io/Instructions/Instruktazh/lowtem/index.html
 
 
 
